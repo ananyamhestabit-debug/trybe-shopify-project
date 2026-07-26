@@ -1,0 +1,374 @@
+{% doc %}
+  @prompt
+    generate a simple block which conatisn an dimage related to fashion and on it "New Coolection Launch" is written on it  , Make the text more highlighted I mean it should pop out to the viewer adn add some party poppers design sort of around it, reomv eth eparty popper just add soe glitter and sparkleaaround the text and , make thi section half of its current size, make it a bi more smaller like a simple banner size, make the ntext darsker accoridng to the bg, mak teh etx in yellow colro only 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-collection-banner-{{ ai_gen_id }} {
+    position: relative;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    display: block;
+  }
+
+  .ai-collection-banner-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: {{ block.settings.border_radius }}px;
+    height: {{ block.settings.banner_height }}px;
+  }
+
+  .ai-collection-banner-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .ai-collection-banner-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-collection-banner-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ai-collection-banner-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ai-collection-banner-overlay-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ block.settings.overlay_color }};
+    opacity: {{ block.settings.overlay_opacity }};
+    pointer-events: none;
+  }
+
+  .ai-collection-banner-content-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+    max-width: 600px;
+  }
+
+  .ai-collection-banner-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    font-weight: 700;
+    color: #FFD700;
+    margin: 0;
+    text-shadow: 
+      0 0 20px #FFD700,
+      0 0 40px #FFD700,
+      0 4px 8px rgba(0, 0, 0, 0.8);
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 20px;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }} {
+    position: absolute;
+    width: {{ block.settings.sparkle_size }}px;
+    height: {{ block.settings.sparkle_size }}px;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--1 {
+    top: -15%;
+    left: 10%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--2 {
+    top: -10%;
+    right: 15%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--3 {
+    top: 10%;
+    left: 5%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--4 {
+    top: 15%;
+    right: 8%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--5 {
+    bottom: -10%;
+    left: 12%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--6 {
+    bottom: -15%;
+    right: 10%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--7 {
+    bottom: 10%;
+    left: 8%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--8 {
+    bottom: 15%;
+    right: 12%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--9 {
+    top: 50%;
+    left: -5%;
+  }
+
+  .ai-collection-banner-sparkle-{{ ai_gen_id }}--10 {
+    top: 50%;
+    right: -5%;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-collection-banner-wrapper-{{ ai_gen_id }} {
+      height: calc({{ block.settings.banner_height }}px * 0.6);
+    }
+
+    .ai-collection-banner-title-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.title_size }}px * 0.7);
+      letter-spacing: 1px;
+    }
+
+    .ai-collection-banner-sparkle-{{ ai_gen_id }} {
+      width: calc({{ block.settings.sparkle_size }}px * 0.7);
+      height: calc({{ block.settings.sparkle_size }}px * 0.7);
+    }
+  }
+{% endstyle %}
+
+<new-collection-banner-{{ ai_gen_id }}
+  class="ai-collection-banner-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-collection-banner-wrapper-{{ ai_gen_id }}">
+    {% if block.settings.image %}
+      <img
+        src="{{ block.settings.image | image_url: width: 2000 }}"
+        alt="{{ block.settings.image.alt | escape }}"
+        loading="lazy"
+        width="{{ block.settings.image.width }}"
+        height="{{ block.settings.image.height }}"
+        class="ai-collection-banner-image-{{ ai_gen_id }}"
+      >
+    {% else %}
+      <div class="ai-collection-banner-placeholder-{{ ai_gen_id }}">
+        {{ 'hero-apparel-1' | placeholder_svg_tag }}
+        <div class="ai-collection-banner-empty-state-{{ ai_gen_id }}">
+          Next, add a fashion image
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="ai-collection-banner-overlay-{{ ai_gen_id }}"></div>
+
+    <div class="ai-collection-banner-content-{{ ai_gen_id }}">
+      {% if block.settings.show_sparkles %}
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="{{ block.settings.sparkle_color_1 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="{{ block.settings.sparkle_color_2 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--3" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5L12 2Z" fill="{{ block.settings.sparkle_color_3 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="{{ block.settings.sparkle_color_1 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5L12 2Z" fill="{{ block.settings.sparkle_color_2 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="{{ block.settings.sparkle_color_3 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5L12 2Z" fill="{{ block.settings.sparkle_color_1 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="{{ block.settings.sparkle_color_2 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--9" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L13.5 10.5L22 12L13.5 13.5L12 22L10.5 13.5L2 12L10.5 10.5L12 2Z" fill="{{ block.settings.sparkle_color_3 }}"/>
+        </svg>
+
+        <svg class="ai-collection-banner-sparkle-{{ ai_gen_id }} ai-collection-banner-sparkle-{{ ai_gen_id }}--10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="{{ block.settings.sparkle_color_1 }}"/>
+        </svg>
+      {% endif %}
+
+      <h2 class="ai-collection-banner-title-{{ ai_gen_id }}">
+        {{ block.settings.title }}
+      </h2>
+    </div>
+  </div>
+</new-collection-banner-{{ ai_gen_id }}>
+
+{% schema %}
+{
+  "name": "New collection launch",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fashion image"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "label": "Banner height",
+      "min": 100,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "New Collection Launch"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Sparkles"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sparkles",
+      "label": "Show sparkles",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "sparkle_size",
+      "label": "Sparkle size",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "sparkle_color_1",
+      "label": "Sparkle color 1",
+      "default": "#FFD700"
+    },
+    {
+      "type": "color",
+      "id": "sparkle_color_2",
+      "label": "Sparkle color 2",
+      "default": "#FFA500"
+    },
+    {
+      "type": "color",
+      "id": "sparkle_color_3",
+      "label": "Sparkle color 3",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.3
+    }
+  ],
+  "presets": [
+    {
+      "name": "New collection launch"
+    }
+  ]
+}
+{% endschema %}
