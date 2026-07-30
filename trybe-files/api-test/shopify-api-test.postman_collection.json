@@ -1,0 +1,289 @@
+{
+	"info": {
+		"_postman_id": "a01fee56-57b1-49b7-83ab-0f66f12f32f1",
+		"name": "shopify-api-test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "52130798",
+		"_collection_link": "https://ananyam-hestabit-1330632.postman.co/workspace/Ananya-MIshra's-Workspace~2b244e7e-6a52-427b-86ee-b6991e1462fa/collection/52130798-a01fee56-57b1-49b7-83ab-0f66f12f32f1?action=share&source=collection_link&creator=52130798"
+	},
+	"item": [
+		{
+			"name": "access-token-hopify-api",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "client_credentials",
+							"type": "text"
+						},
+						{
+							"key": "client_id",
+							"value": "client_id",
+							"type": "text"
+						},
+						{
+							"key": "client_secret",
+							"value": "client_secret",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://trybe-ncacwk9t.myshopify.com/admin/oauth/access_token",
+					"protocol": "https",
+					"host": [
+						"trybe-ncacwk9t",
+						"myshopify",
+						"com"
+					],
+					"path": [
+						"admin",
+						"oauth",
+						"access_token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get product",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-Shopify-Access-Token",
+						"value": "{{X-Shopify-Access-Token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://{{store_domain}}/admin/api/{{api_version}}/products.json",
+					"protocol": "https",
+					"host": [
+						"{{store_domain}}"
+					],
+					"path": [
+						"admin",
+						"api",
+						"{{api_version}}",
+						"products.json"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "post product",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Shopify-Access-Token",
+						"value": "{{X-Shopify-Access-Token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "   {\n     \"product\": {\n       \"title\": \"Test API Product\",\n       \"body_html\": \"Created via Postman API testing\",\n       \"vendor\": \"TryBe\",\n       \"product_type\": \"Women's Dress\",\n       \"variants\": [\n         { \"price\": \"599.00\" }\n       ]\n     }\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{store_domain}}/admin/api/{{api_version}}/products.json",
+					"protocol": "https",
+					"host": [
+						"{{store_domain}}"
+					],
+					"path": [
+						"admin",
+						"api",
+						"{{api_version}}",
+						"products.json"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "graphql-get-product",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Shopify-Access-Token",
+						"value": "{{X-Shopify-Access-Token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n     \"query\": \"{ products(first: 5) { edges { node { title priceRangeV2 { minVariantPrice { amount } } } } } }\"\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{store_domain}}/admin/api/{{api_version}}/graphql.json",
+					"protocol": "https",
+					"host": [
+						"{{store_domain}}"
+					],
+					"path": [
+						"admin",
+						"api",
+						"{{api_version}}",
+						"graphql.json"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "post new product",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Shopify-Access-Token",
+						"value": "{{X-Shopify-Access-Token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n     \"query\": \"mutation { productCreate(input: {title: \\\"GraphQL Test Product\\\", vendor: \\\"TryBe\\\", productType: \\\"T-Shirt\\\"}) { product { id title } } }\"\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{store_domain}}/admin/api/2024-10/graphql.json",
+					"protocol": "https",
+					"host": [
+						"{{store_domain}}"
+					],
+					"path": [
+						"admin",
+						"api",
+						"2024-10",
+						"graphql.json"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Shopify-Access-Token",
+						"value": "{{X-Shopify-Access-Token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n     \"query\": \"{ products(first: 2) { pageInfo { hasNextPage endCursor } edges { node { title } } } }\"\n   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{store_domain}}/admin/api/{{api_version}}/graphql.json",
+					"protocol": "https",
+					"host": [
+						"{{store_domain}}"
+					],
+					"path": [
+						"admin",
+						"api",
+						"{{api_version}}",
+						"graphql.json"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "webhook-test",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Shopify-Access-Token",
+						"value": "{{X-Shopify-Access-Token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "mutation {\n  webhookSubscriptionCreate(\n    topic: PRODUCTS_UPDATE,\n    webhookSubscription: {\n      callbackUrl: \"{{webhook_callback_url}}\",\n      format: JSON\n    }\n  ) {\n    webhookSubscription {\n      id\n    }\n    userErrors {\n      field\n      message\n    }\n  }\n}",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "https://{{store_domain}}/admin/api/{{api_version}}/graphql.json",
+					"protocol": "https",
+					"host": [
+						"{{store_domain}}"
+					],
+					"path": [
+						"admin",
+						"api",
+						"{{api_version}}",
+						"graphql.json"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
